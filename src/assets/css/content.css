@@ -45,6 +45,17 @@
 /* ============ 段落 / 列表 ============ */
 .content p {
   margin: 0.9em 0;
+  /* 中文排版规范：每段首行缩进两个汉字（2em 随字号缩放） */
+  text-indent: 2em;
+}
+/* 引用与列表内不重复缩进，避免与父级留白叠加 */
+.content blockquote p,
+.content li p {
+  text-indent: 0;
+}
+/* text-indent 会继承到行内块/块级后代（kbd、badge 等），重置避免组件内部再缩进 */
+.content p > * {
+  text-indent: 0;
 }
 .content ul,
 .content ol {

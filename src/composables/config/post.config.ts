@@ -64,6 +64,20 @@ export const rawPostData: PostData = {
     "wordCount": 338,
     "readingTime": 2
   },
+  "post-12": {
+    "order": 13,
+    "title": "东电-1-面包店",
+    "date": "2026-11-22",
+    "category": "随笔",
+    "tags": [
+      "东电"
+    ],
+    "description": "记录在东电上大学的一些事情",
+    "keywords": "东北电力大学",
+    "updated": "",
+    "wordCount": 901,
+    "readingTime": 4
+  },
   "post-2": {
     "order": 3,
     "title": "express-2-drizzle+sqlite配置",
@@ -334,5 +348,17 @@ export const postData: CleanData[] = [
     ],
     "wordCount": 338,
     "readingTime": 2
+  },
+  {
+    "key": "post-12",
+    "title": "东电-1-面包店",
+    "date": "2026-11-22",
+    "updated": "",
+    "category": "随笔",
+    "tags": [
+      "东电"
+    ],
+    "wordCount": 901,
+    "readingTime": 4
   }
 ]
