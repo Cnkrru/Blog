@@ -1,7 +1,7 @@
 ---
 order: 14
 title: WindowsOS-2-python开发环境配置
-date: 2026-11-30
+date: 2026-11-29
 category: WindowsOS
 tags: [WindowsOS]
 description: 记录Windows上配置开发环境的方法

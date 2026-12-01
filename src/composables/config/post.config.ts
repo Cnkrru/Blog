@@ -81,7 +81,7 @@ export const rawPostData: PostData = {
   "post-13": {
     "order": 14,
     "title": "WindowsOS-2-python开发环境配置",
-    "date": "2026-11-30",
+    "date": "2026-11-29",
     "category": "WindowsOS",
     "tags": [
       "WindowsOS"
@@ -90,6 +90,20 @@ export const rawPostData: PostData = {
     "keywords": "Windows，python",
     "updated": "",
     "wordCount": 974,
+    "readingTime": 4
+  },
+  "post-14": {
+    "order": 15,
+    "title": "WindowsOS-3-JavaScript开发环境配置",
+    "date": "2026-12-01",
+    "category": "WindowsOS",
+    "tags": [
+      "WindowsOS"
+    ],
+    "description": "记录Windows上配置JavaScript开发环境的方法",
+    "keywords": "Windows，JavaScript",
+    "updated": "",
+    "wordCount": 961,
     "readingTime": 4
   },
   "post-2": {
@@ -378,13 +392,25 @@ export const postData: CleanData[] = [
   {
     "key": "post-13",
     "title": "WindowsOS-2-python开发环境配置",
-    "date": "2026-11-30",
+    "date": "2026-11-29",
     "updated": "",
     "category": "WindowsOS",
     "tags": [
       "WindowsOS"
     ],
     "wordCount": 974,
+    "readingTime": 4
+  },
+  {
+    "key": "post-14",
+    "title": "WindowsOS-3-JavaScript开发环境配置",
+    "date": "2026-12-01",
+    "updated": "",
+    "category": "WindowsOS",
+    "tags": [
+      "WindowsOS"
+    ],
+    "wordCount": 961,
     "readingTime": 4
   }
 ]
