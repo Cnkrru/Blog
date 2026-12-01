@@ -19,7 +19,7 @@ export const rawPostData: PostData = {
   },
   "post-1": {
     "order": 2,
-    "title": "express-1-初次体验",
+    "title": "express-1-初始化",
     "date": "2026-10-18",
     "updated": "2026-10-31",
     "history": [
@@ -61,8 +61,8 @@ export const rawPostData: PostData = {
     "description": "记录WindowsOS的开发环境配置",
     "keywords": "WindowsOS",
     "updated": "",
-    "wordCount": 338,
-    "readingTime": 2
+    "wordCount": 227,
+    "readingTime": 1
   },
   "post-12": {
     "order": 13,
@@ -75,7 +75,21 @@ export const rawPostData: PostData = {
     "description": "记录在东电上大学的一些事情",
     "keywords": "东北电力大学",
     "updated": "",
-    "wordCount": 901,
+    "wordCount": 902,
+    "readingTime": 4
+  },
+  "post-13": {
+    "order": 14,
+    "title": "WindowsOS-2-python开发环境配置",
+    "date": "2026-11-30",
+    "category": "WindowsOS",
+    "tags": [
+      "WindowsOS"
+    ],
+    "description": "记录Windows上配置开发环境的方法",
+    "keywords": "Windows，python",
+    "updated": "",
+    "wordCount": 974,
     "readingTime": 4
   },
   "post-2": {
@@ -109,7 +123,7 @@ export const rawPostData: PostData = {
   },
   "post-4": {
     "order": 5,
-    "title": "blog-1-站内年龄组件",
+    "title": "blog-1-站点年龄组件",
     "date": "2026-10-24",
     "category": "前端",
     "tags": [
@@ -180,7 +194,7 @@ export const rawPostData: PostData = {
   },
   "post-9": {
     "order": 10,
-    "title": "express-4-后端接口初次尝试",
+    "title": "express-4-后端接口",
     "date": "2026-11-04",
     "category": "后端",
     "tags": [
@@ -211,7 +225,7 @@ export const postData: CleanData[] = [
   },
   {
     "key": "post-1",
-    "title": "express-1-初次体验",
+    "title": "express-1-初始化",
     "date": "2026-10-18",
     "updated": "2026-10-31",
     "category": "后端",
@@ -252,7 +266,7 @@ export const postData: CleanData[] = [
   },
   {
     "key": "post-4",
-    "title": "blog-1-站内年龄组件",
+    "title": "blog-1-站点年龄组件",
     "date": "2026-10-24",
     "updated": "",
     "category": "前端",
@@ -313,7 +327,7 @@ export const postData: CleanData[] = [
   },
   {
     "key": "post-9",
-    "title": "express-4-后端接口初次尝试",
+    "title": "express-4-后端接口",
     "date": "2026-11-04",
     "updated": "",
     "category": "后端",
@@ -346,8 +360,8 @@ export const postData: CleanData[] = [
     "tags": [
       "WindowsOS"
     ],
-    "wordCount": 338,
-    "readingTime": 2
+    "wordCount": 227,
+    "readingTime": 1
   },
   {
     "key": "post-12",
@@ -358,7 +372,19 @@ export const postData: CleanData[] = [
     "tags": [
       "东电"
     ],
-    "wordCount": 901,
+    "wordCount": 902,
+    "readingTime": 4
+  },
+  {
+    "key": "post-13",
+    "title": "WindowsOS-2-python开发环境配置",
+    "date": "2026-11-30",
+    "updated": "",
+    "category": "WindowsOS",
+    "tags": [
+      "WindowsOS"
+    ],
+    "wordCount": 974,
     "readingTime": 4
   }
 ]

@@ -1,6 +1,6 @@
 ---
 order: 2
-title: express-1-初次体验
+title: express-1-初始化
 date: 2026-10-18
 updated: 2026-10-31
 history:

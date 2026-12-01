@@ -20,4 +20,16 @@ export const PHOTO_LIST: PhotoAlbum[] = [
       },
     ],
   },
+  {
+    id: '娱乐',
+    name: '娱乐',
+    images: [
+      {
+        src: '/photos/娱乐/2026-11-20-和朋友一起看《海上钢琴家》.jpg',
+        alt: '娱乐 1 和朋友一起看《海上钢琴家》',
+        caption: '和朋友一起看《海上钢琴家》',
+        shotAt: '2026-11-20',
+      },
+    ],
+  },
 ]

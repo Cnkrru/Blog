@@ -1,6 +1,6 @@
 ---
 order: 5
-title: blog-1-站内年龄组件
+title: blog-1-站点年龄组件
 date: 2026-10-24
 category: 前端
 tags: [blog]
