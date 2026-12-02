@@ -264,7 +264,7 @@ http://localhost:3000/api-docs/
 ```
 
 - 最终效果
-  ![swagger文档图](../public/img/post-1/swagger.png)
+  ![swagger文档图](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-1/swagger.png)
 
 ### 4. 将swagger的文档与代码文件分离
 

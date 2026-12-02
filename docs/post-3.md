@@ -63,7 +63,7 @@ hugo server
 ```
 
 - 效果图(默认主题)
-  ![效果图](../public/img/post-3/hugotheme.png)
+  ![效果图](https://cdn.jsdelivr.net/gh/cnkrru/static/blog/postImg/post-3/hugotheme.png)
 
 ### 5. 文件夹结构
 
