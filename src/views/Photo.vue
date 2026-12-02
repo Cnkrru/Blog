@@ -3,12 +3,23 @@ import { computed, onMounted, onUnmounted, watch } from 'vue'
 import { useSeo } from '../composables/common/seo'
 import {
   photoAlbum,
+  photoAlbumChangePage,
   photoAlbumCover,
+  photoAlbumPage,
+  photoAlbumPageList,
+  photoAlbumPageNum,
+  photoAlbumPages,
   photoAlbums,
-  photoInit,
   photoCloseAlbum,
   photoCloseViewer,
+  photoImageChangePage,
+  photoImagePage,
+  photoImagePageList,
+  photoImagePageNum,
+  photoImagePages,
+  photoImageStart,
   photoImageThumb,
+  photoInit,
   photoOpenAlbum,
   photoOpenViewer,
   photoViewer,
@@ -24,6 +35,19 @@ useSeo({
 
 // setup 期同步构建相册列表，让 SSG 产物就带图集内容
 photoInit()
+
+// 翻页后回到内容顶部，避免停留在上一页的滚动位置
+const scrollPhotoTop = (): void => {
+  document.querySelector<HTMLElement>('.photo-list')?.scrollTo({ top: 0, behavior: 'smooth' })
+}
+const changeAlbumPage = (page: number): void => {
+  photoAlbumChangePage(page)
+  scrollPhotoTop()
+}
+const changeImagePage = (page: number): void => {
+  photoImageChangePage(page)
+  scrollPhotoTop()
+}
 
 // 灯箱快捷键：ESC 关闭，左右方向键切换
 const photoKeydown = (event: KeyboardEvent): void => {
@@ -80,23 +104,54 @@ onUnmounted(() => {
 <template>
   <div class="photo-list">
     <!-- 相册列表态：一册一卡，封面走统一取数逻辑 -->
-    <div class="album-grid" v-if="!photoAlbum">
-      <button
-        v-for="album in photoAlbums"
-        :key="album.id"
-        class="album-card"
-        @click="photoOpenAlbum(album.id)"
-      >
-        <img class="album-cover" :src="photoAlbumCover(album)" :alt="album.name" loading="lazy" />
-        <!-- 文字压在封面底部：渐变遮罩保证任意主题下都可读，张数单独放在右上角 -->
-        <div class="album-info">
-          <div class="album-name">{{ album.name }}</div>
-          <div class="album-desc" v-if="album.description">{{ album.description }}</div>
+    <template v-if="!photoAlbum">
+      <div class="album-list">
+        <button
+          v-for="album in photoAlbumPageList"
+          :key="album.id"
+          class="album-card"
+          @click="photoOpenAlbum(album.id)"
+        >
+          <img class="album-cover" :src="photoAlbumCover(album)" :alt="album.name" loading="lazy" />
+          <!-- 文字压在封面底部：渐变遮罩保证任意主题下都可读，张数单独放在右上角 -->
+          <div class="album-info">
+            <div class="album-name">{{ album.name }}</div>
+            <div class="album-desc" v-if="album.description">{{ album.description }}</div>
+          </div>
+          <span class="album-count">{{ album.images.length }} 张</span>
+        </button>
+        <div class="photo-empty" v-if="photoAlbums.length === 0">暂无相册</div>
+      </div>
+      <!-- 分页：每页 6 册 -->
+      <div class="pager-area" v-if="photoAlbumPageNum > 1">
+        <div class="pager-nav">
+          <button
+            class="page-side"
+            :disabled="photoAlbumPage === 1"
+            @click="changeAlbumPage(photoAlbumPage - 1)"
+          >
+            上一页
+          </button>
+          <button
+            v-for="p in photoAlbumPages"
+            :key="p"
+            class="page-num"
+            :class="{ 'page-on': p === photoAlbumPage }"
+            @click="changeAlbumPage(p)"
+          >
+            {{ p }}
+          </button>
+          <button
+            class="page-side"
+            :disabled="photoAlbumPage === photoAlbumPageNum"
+            @click="changeAlbumPage(photoAlbumPage + 1)"
+          >
+            下一页
+          </button>
         </div>
-        <span class="album-count">{{ album.images.length }} 张</span>
-      </button>
-      <div class="photo-empty" v-if="photoAlbums.length === 0">暂无相册</div>
-    </div>
+        <div class="pager-info">{{ `共 ${photoAlbumPageNum} 页` }}</div>
+      </div>
+    </template>
 
     <!-- 相册详情态：返回 + 相册信息 + 瀑布流图片 -->
     <div class="album-detail" v-else>
@@ -108,20 +163,49 @@ onUnmounted(() => {
           <div class="album-desc" v-else>{{ photoAlbum.images.length }} 张照片</div>
         </div>
       </div>
-      <div class="photo-grid">
+      <div class="photo-gallery">
         <button
-          v-for="(image, i) in photoAlbum.images"
+          v-for="(image, i) in photoImagePageList"
           :key="image.src + i"
           class="photo-item"
-          @click="photoOpenViewer(i)"
+          @click="photoOpenViewer(photoImageStart + i)"
         >
           <img
             :src="photoImageThumb(image)"
-            :alt="image.alt ?? `${photoAlbum.name} ${i + 1}`"
+            :alt="image.alt ?? `${photoAlbum.name} ${photoImageStart + i + 1}`"
             loading="lazy"
             @error="onThumbError($event, image)"
           />
         </button>
+      </div>
+      <!-- 分页：每页 6 张 -->
+      <div class="pager-area" v-if="photoImagePageNum > 1">
+        <div class="pager-nav">
+          <button
+            class="page-side"
+            :disabled="photoImagePage === 1"
+            @click="changeImagePage(photoImagePage - 1)"
+          >
+            上一页
+          </button>
+          <button
+            v-for="p in photoImagePages"
+            :key="p"
+            class="page-num"
+            :class="{ 'page-on': p === photoImagePage }"
+            @click="changeImagePage(p)"
+          >
+            {{ p }}
+          </button>
+          <button
+            class="page-side"
+            :disabled="photoImagePage === photoImagePageNum"
+            @click="changeImagePage(photoImagePage + 1)"
+          >
+            下一页
+          </button>
+        </div>
+        <div class="pager-info">{{ `共 ${photoImagePageNum} 页` }}</div>
       </div>
     </div>
 
@@ -162,14 +246,15 @@ onUnmounted(() => {
 }
 
 /* ====================<相册列表>==================== */
-.album-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+/* 每行三册，两行正好一页（6 册） */
+.album-list {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-md);
-  animation: album-grid-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: album-list-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes album-grid-in {
+@keyframes album-list-in {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -180,6 +265,8 @@ onUnmounted(() => {
   position: relative;
   overflow: hidden;
   display: block;
+  flex: 0 0 calc((100% - var(--space-md) * 2) / 3);
+  max-width: calc((100% - var(--space-md) * 2) / 3);
   padding: 0;
   aspect-ratio: 4 / 3;
   border: var(--border-width) solid color-mix(in srgb, var(--g-color) 18%, transparent);
@@ -284,6 +371,92 @@ onUnmounted(() => {
   border-radius: var(--radius-lg);
 }
 
+/* ====================<分页>==================== */
+.pager-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding: var(--space-xs);
+}
+
+/* 相册详情本身是带 gap 的纵向布局，翻页条不再额外叠间距 */
+.album-detail .pager-area {
+  margin-top: 0;
+}
+
+.pager-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space-xs);
+}
+
+/* 上一页/下一页 */
+.page-side {
+  flex-shrink: 0;
+  padding: var(--space-sm) var(--space-lg);
+  border: var(--border-width) solid color-mix(in srgb, var(--g-color) 25%, transparent);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--g-text);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.page-side:hover:not(:disabled) {
+  border-color: var(--g-color);
+  color: var(--g-color);
+  transform: translateY(-1px);
+}
+
+.page-side:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 数字页码 */
+.page-num {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--space-sm);
+  border: var(--border-width) solid color-mix(in srgb, var(--g-color) 25%, transparent);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--g-text);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.page-num:hover {
+  border-color: var(--g-color);
+  color: var(--g-color);
+  transform: translateY(-1px);
+}
+
+.page-side:active:not(:disabled),
+.page-num:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.page-num.page-on {
+  background-color: var(--g-color);
+  border-color: var(--g-color);
+  color: #fff;
+}
+
+.pager-info {
+  font-size: 13px;
+  color: var(--g-text);
+  opacity: 0.6;
+}
+
 /* ====================<相册详情>==================== */
 .album-detail {
   display: flex;
@@ -330,22 +503,23 @@ onUnmounted(() => {
   color: var(--g-color);
 }
 
-/* 瀑布流：列宽固定、图片按原始比例自然排布 */
-.photo-grid {
-  columns: 4 220px;
-  column-gap: var(--space-md);
+/* 图片区：每行三张，两行正好一页（6 张） */
+.photo-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md);
 }
 
 .photo-item {
-  width: 100%;
-  margin-bottom: var(--space-md);
+  flex: 0 0 calc((100% - var(--space-md) * 2) / 3);
+  max-width: calc((100% - var(--space-md) * 2) / 3);
   padding: 0;
   border: none;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: rgba(var(--glass-r), var(--glass-g), var(--glass-b), 0.5);
   cursor: zoom-in;
-  break-inside: avoid;
   transition: box-shadow 0.3s ease;
 }
 
@@ -470,18 +644,12 @@ onUnmounted(() => {
 }
 
 /* ====================<响应式>==================== */
-@media (max-width: 1280px) {
-  .photo-grid {
-    columns: 3 200px;
-  }
-}
-
 @media (max-width: 768px) {
-  .album-grid {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  }
-  .photo-grid {
-    columns: 2 160px;
+  /* 平板/手机：每行两册、两张 */
+  .album-card,
+  .photo-item {
+    flex: 0 0 calc((100% - var(--space-md)) / 2);
+    max-width: calc((100% - var(--space-md)) / 2);
   }
   .viewer-side {
     width: 36px;
@@ -491,12 +659,15 @@ onUnmounted(() => {
 }
 
 @media (max-width: 480px) {
-  .album-grid {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  .album-list,
+  .photo-gallery {
     gap: var(--space-sm);
   }
-  .photo-grid {
-    columns: 1;
+  /* 窄屏：一行一个 */
+  .album-card,
+  .photo-item {
+    flex: 0 0 100%;
+    max-width: 100%;
   }
   .viewer-side {
     display: none; /* 窄屏没有按钮空间，用滑动/方向键切换 */
